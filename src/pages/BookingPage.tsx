@@ -1,14 +1,30 @@
 import React, { useEffect } from 'react';
 import { ShieldCheck, HelpCircle, Phone } from 'lucide-react';
-// 🟢 استدعاء useLocation لقراءة مسار الصفحة
 import { useLocation } from 'react-router-dom';
 
 export default function BookingPage() {
-  const location = useLocation(); // 🟢 هيجيب الـ query من مسار الموقع زي ?items[0][rateId]=123456
+  const location = useLocation();
 
   useEffect(() => {
     document.title = "Secure Reservation | NOPREA Boutique Hotel";
-  }, []);
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        "Complete your direct reservation at NOPREA Boutique Hotel on Haissa Island, Aswan. Enjoy complimentary boat arrival and departure transfers."
+      );
+    }
+
+    window.gtag?.('event', 'begin_booking', {
+      page_path: location.pathname,
+    });
+  }, [location.pathname]);
+
+  const handlePhoneClick = () => {
+    window.gtag?.('event', 'click_phone', {
+      location: 'booking_page',
+    });
+  };
 
   return (
     <main className="min-h-screen bg-warm-white pt-[160px] md:pt-[192px] pb-16 text-charcoal">
@@ -33,7 +49,6 @@ export default function BookingPage() {
              <p className="text-xs uppercase tracking-widest font-medium">Connecting Secure Engine...</p>
           </div>
 
-          {/* 🟢 تم دمج مسار محرك الحجز مع الـ search parameters اللي جاية من اللينك */}
           <iframe 
             src={`https://direct-book.com/properties/nopreaboutiquehotelaswan${location.search}`}
             className="w-full flex-1 rounded-2xl z-10 bg-white"
@@ -53,7 +68,17 @@ export default function BookingPage() {
           <div className="flex flex-col items-center space-y-1">
             <Phone className="w-5 h-5 text-clay" />
             <span className="text-xs font-semibold uppercase tracking-wider text-charcoal">Need Assistance?</span>
-            <span className="text-[11px] text-charcoal/60 font-light">Call our desk anytime at +20 122 877 8788.</span>
+            <span className="text-[11px] text-charcoal/60 font-light">
+              Call our desk anytime at{' '}
+              <a
+                href="tel:+201228778788"
+                onClick={handlePhoneClick}
+                className="underline hover:text-clay transition-colors"
+              >
+                +20 122 877 8788
+              </a>
+              .
+            </span>
           </div>
           <div className="flex flex-col items-center space-y-1">
             <HelpCircle className="w-5 h-5 text-clay" />

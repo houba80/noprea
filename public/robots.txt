@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
+Disallow: /admin-login
+Disallow: /admin-dashboard
 
 # منع بوتات الذكاء الاصطناعي من استهلاك موارد السيرفر (اختياري بس مفيد)
 User-agent: GPTBot

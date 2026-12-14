@@ -11,7 +11,14 @@ export default function Home() {
   const [reviews, setReviews] = useState([]);
 
   useEffect(() => {
-    document.title = "NOPREA Boutique Hotel | Haissa Island, Aswan";
+    document.title = "NOPREA Boutique Hotel in Aswan | Haissa Island";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        "Discover NOPREA Boutique Hotel on Haissa Island, Aswan. Explore our accommodation, riverside dining and island experiences, then plan your stay directly with our team."
+      );
+    }
     
     const getReviews = async () => {
       try {

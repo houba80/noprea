@@ -2,7 +2,14 @@ import React, { useEffect } from 'react';
 
 export default function Experiences() {
   useEffect(() => {
-    document.title = "Experiences | NOPREA Boutique Hotel";
+    document.title = "Discover Haissa Island | NOPREA";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        "Discover Haissa Island experiences and activities in Aswan with NOPREA Boutique Hotel—from felucca sailing on the Nile to authentic Nubian cultural heritage."
+      );
+    }
   }, []);
 
   const experiencesList = [
@@ -30,13 +37,12 @@ export default function Experiences() {
 
   return (
     <main className="min-h-screen bg-warm-white pt-[160px] md:pt-[192px] pb-24">
-      {/* 🟢 التعديل هنا: توحيد الخطوط والمسافات وإضافة الخط الفاصل زي باقي الصفحات */}
       <div className="max-w-2xl mx-auto px-6 text-center mb-16">
         <span className="text-xs font-semibold uppercase tracking-[0.3em] text-clay block mb-3">
           NOPREA ISLAND EXPERIENCE
         </span>
         <h1 className="font-serif text-4xl sm:text-5xl font-normal text-charcoal mb-4">
-          Beyond Accommodation
+          Discover Haissa Island & Aswan Experiences
         </h1>
         <div className="w-12 h-[2px] bg-clay mx-auto mb-6" />
         <p className="text-sm text-charcoal/80 font-light leading-relaxed">

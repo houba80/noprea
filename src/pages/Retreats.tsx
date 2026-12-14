@@ -6,10 +6,13 @@ export default function Retreats() {
   const [retreatDates, setRetreatDates] = useState<any[]>([]);
 
   useEffect(() => {
-    document.title = "Seasonal Well-Being Retreats | NOPREA Boutique Hotel";
+    document.title = "Seasonal Wellness Retreats in Aswan | NOPREA";
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) {
-      metaDesc.setAttribute("content", "Join our Seasonal Well-Being Retreats on Haissa Island. Science-backed programs for personal renewal and balance, complementing your boutique hotel stay.");
+      metaDesc.setAttribute(
+        "content",
+        "Join our Seasonal Wellness Retreats on Haissa Island, Aswan. Science-backed programs for personal renewal and balance, complementing your boutique hotel stay."
+      );
     }
 
     const loadRetreats = async () => {
@@ -25,7 +28,6 @@ export default function Retreats() {
 
   return (
     <main className="bg-[#F9F8F6]">
-      {/* 🟢 لغينا التوسيط وحطينا justify-start والبادنج الموحد */}
       <section className="relative h-[70vh] flex flex-col items-center justify-start overflow-hidden pt-[160px] md:pt-[192px]">
         <div className="absolute inset-0">
           <img 
@@ -37,10 +39,9 @@ export default function Retreats() {
           <div className="absolute inset-0 bg-black/30" />
         </div>
         
-        {/* 🟢 شيلنا الـ mt من هنا */}
         <div className="relative z-10 text-center px-6 max-w-4xl mx-auto">
           <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl text-white mb-6 leading-tight">
-            Seasonal Well-Being Retreats
+            Seasonal Wellness Retreats in Aswan
           </h1>
           <p className="text-lg md:text-xl text-white/90 font-light tracking-wide max-w-2xl mx-auto">
             A peaceful setting for personal renewal, combining authentic Nubian hospitality with science-backed well-being experiences.

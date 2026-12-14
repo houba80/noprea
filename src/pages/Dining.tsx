@@ -1,10 +1,20 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import { Utensils, Leaf, Wine, ArrowRight } from 'lucide-react';
 
 export default function Dining() {
+  useEffect(() => {
+    document.title = "Riverside Dining at NOPREA | Aswan";
+    const metaDesc = document.querySelector('meta[name="description"]');
+    if (metaDesc) {
+      metaDesc.setAttribute(
+        "content",
+        "Experience Riverside Dining at NOPREA Boutique Hotel on Haissa Island, Aswan. Fresh seasonal cuisine and traditional Nubian flavours overlooking the Nile."
+      );
+    }
+  }, []);
+
   return (
     <main className="bg-warm-white min-h-screen">
-      {/* 🟢 لغينا التوسيط وحطينا justify-start والبادنج الموحد */}
       <section className="relative h-[70vh] flex flex-col items-center justify-start overflow-hidden pt-[160px] md:pt-[192px]">
         <img 
           src="/Dining/noprea-boutique-hotel-restaurant-aswan.jpg" 
@@ -13,13 +23,12 @@ export default function Dining() {
         />
         <div className="absolute inset-0 bg-black/40" />
         
-        {/* 🟢 شيلنا الـ mt من هنا */}
         <div className="relative z-10 text-center px-6">
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-warm-sand block mb-3">
             CULINARY JOURNEY
           </span>
           <h1 className="font-serif text-4xl sm:text-6xl font-normal text-white mb-4 drop-shadow-md">
-            Riverside Dining
+            Riverside Dining at NOPREA
           </h1>
           <p className="text-sm sm:text-base text-white/90 font-light max-w-2xl mx-auto leading-relaxed drop-shadow-sm">
             Fresh seasonal cuisine served indoors and overlooking the Nile, inspired by traditional Nubian flavours and the rhythm of the island.
